@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepUp Shoes - Walk Bold. Live Golden.</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= Reset & Global Styles ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        :root {
+            --primary-color: #ed6c25;
+            --primary-hover: #d35919;
+            --text-dark: #1a1a1a;
+            --text-light: #666666;
+            --bg-light: #faf5f0;
+            --bg-white: #ffffff;
+            --border-color: #eaeaea;
+        }
+
+        body {
+            background-color: var(--bg-white);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ================= Header & Navigation ================= */
+        header {
+            background-color: var(--bg-white);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            z-index: 100;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-box i {
+            color: var(--primary-color);
+            font-size: 28px;
+        }
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo-sub {
+            font-size: 10px;
+            color: var(--text-light);
+            display: block;
+        }
+
+        nav > ul {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav > ul > li > a {
+            font-weight: 500;
+            font-size: 15px;
+            transition: color 0.3s ease;
+            padding: 10px 0;
+            display: inline-block;
+        }
+
+        nav > ul > li > a.active,
+        nav > ul > li > a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ================= Dropdown Menus ================= */
+        .dropdown {
+            position: relative;
+        }
+
+        .submenu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background-color: var(--bg-white);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            min-width: 180px;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .dropdown:hover .submenu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(5px);
+            pointer-events: auto;
+        }
+
+        .submenu li {
+            margin-bottom: 12px;
+        }
+
+        .submenu li:last-child {
+            margin-bottom: 0;
+        }
+
+        .submenu li a {
+            color: var(--text-light);
+            font-size: 14px;
+            white-space: nowrap;
+            transition: color 0.2s;
+            display: block;
+            padding: 0;
+        }
+
+        .submenu li a:hover {
+            color: var(--primary-color);
+        }
+
+        /* ================= Header Actions ================= */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            font-size: 18px;
+            color: var(--text-dark);
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .icon-btn:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 50%;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-solid {
+            background: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            color: white;
+        }
+
+        .btn-solid:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* ================= Hero Section ================= */
+        .hero {
+            background: linear-gradient(135deg, #fdf8f4 0%, #f4e3d6 100%);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-text {
+            position: absolute;
+            right: -5%;
+            top: 10%;
+            font-size: 15vw;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.4);
+            line-height: 0.8;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 500px;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .hero-content p {
+            color: var(--text-light);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .hero-btn {
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero-images {
+            flex: 1;
+            position: relative;
+            height: 400px;
+        }
+
+        .hero-shoe-1 {
+            position: absolute;
+            width: 400px;
+            right: 150px;
+            top: -20px;
+            z-index: 3;
+            transform: rotate(-15deg);
+            filter: drop-shadow(10px 20px 15px rgba(0,0,0,0.15));
+        }
+
+        .hero-shoe-2 {
+            position: absolute;
+            width: 350px;
+            right: -20px;
+            top: 80px;
+            z-index: 2;
+            transform: rotate(-10deg);
+            filter: drop-shadow(10px 20px 15px rgba(0,0,0,0.15));
+        }
+
+        /* ================= Featured Products ================= */
+        .featured-products {
+            padding: 80px 0;
+            background-color: var(--bg-white);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+            background: white;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.08);
+            border-color: transparent;
+        }
+
+        .badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background-color: #ffe8d9;
+            color: var(--primary-color);
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 4px;
+        }
+
+        .product-img-box {
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .product-img-box img {
+            max-width: 100%;
+            max-height: 100%;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-img-box img {
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        .product-info h3 {
+            font-size: 20px;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .product-desc {
+            font-size: 13px;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .product-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .btn-cart {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-cart:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .view-details {
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: color 0.3s;
+        }
+
+        .view-details:hover {
+            color: var(--primary-color);
+        }
+
+        .view-details i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+
+        .view-details:hover i {
+            transform: translateX(4px);
+        }
+
+        /* ================= Services Footer ================= */
+        .services-section {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 0;
+            background-color: var(--bg-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .service-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .service-item i {
+            font-size: 28px;
+            color: var(--text-dark);
+        }
+
+        .service-info h4 {
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .service-info p {
+            font-size: 12px;
+            color: var(--text-light);
+        }
+
+        /* ================= Responsive Design ================= */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-images {
+                width: 100%;
+                margin-top: 50px;
+            }
+            .hero-shoe-1 { right: 50%; transform: translateX(50%) rotate(-15deg); }
+            .hero-shoe-2 { display: none; }
+           /* nav ul { display: none; } /* Simplified for scope */
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-box">
+                <i class="fa-solid fa-shoe-prints"></i>
+                <div>
+                    <div class="logo-text">StepUp</div>
+                    <span class="logo-sub">Walk Bold. Live Golden.</span>
+                </div>
+            </div>
+
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    
+                    <!-- Men Dropdown -->
+                    <li class="dropdown">
+                        <a href="#">Men <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Running Shoes</a></li>
+                            <li><a href="#">Casual Shoes</a></li>
+                            <li><a href="#">Sports Shoes</a></li>
+                            <li><a href="#">Formal Shoes</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Women Dropdown -->
+                    <li class="dropdown">
+                        <a href="#">Women <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Running Shoes</a></li>
+                            <li><a href="#">Casual Shoes</a></li>
+                            <li><a href="#">Sports Shoes</a></li>
+                            <li><a href="#">Boots & Heels</a></li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Kids Dropdown -->
+                    <li class="dropdown">
+                        <a href="#">Kids <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></a>
+                        <ul class="submenu">
+                            <li><a href="#">Running Shoes</a></li>
+                            <li><a href="#">Casual Shoes</a></li>
+                            <li><a href="#">Sports Shoes</a></li>
+                            <li><a href="#">School Shoes</a></li>
+                        </ul>
+                    </li>
+                    
+                    <li><a href="#">Collections <i class="fa-solid fa-chevron-down" style="font-size: 12px;"></i></a></li>
+                    <li><a href="#">About Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <i class="fa-solid fa-magnifying-glass icon-btn"></i>
+                <div class="icon-btn">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </div>
+                <button class="btn btn-outline">Sign In</button>
+                <button class="btn btn-solid">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main>
+        <section class="hero">
+            <div class="hero-bg-text">RUN<br>YOUR<br>WAY</div>
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1>Step Into<br>Comfort & Style</h1>
+                    <p>Explore our latest collection of premium shoes designed for performance and everyday comfort.</p>
+                    <a href="#" class="btn btn-solid hero-btn">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <div class="hero-images">
+                    <img src="https://pngimg.com/d/running_shoes_PNG5817.png" alt="Shoe 1" class="hero-shoe-1">
+                    <img src="https://pngimg.com/d/running_shoes_PNG5817.png" alt="Shoe 2" class="hero-shoe-2">
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products">
+            <div class="container">
+                <h2 class="section-title">Featured Products</h2>
+                
+                <div class="products-grid">
+                    <!-- Product 1 -->
+                    <div class="product-card">
+                        <span class="badge">New</span>
+                        <div class="product-img-box">
+                            <img src="https://pngimg.com/d/running_shoes_PNG5823.png" alt="Air Zoom Pegasus 40">
+                        </div>
+                        <div class="product-info">
+                            <h3>Air Zoom Pegasus 40</h3>
+                            <div class="product-price">$129.99</div>
+                            <p class="product-desc">Lightweight and responsive running shoes for daily runs.</p>
+                            <div class="product-actions">
+                                <button class="btn-cart"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                                <a href="#" class="view-details">View Details <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 2 -->
+                    <div class="product-card">
+                        <span class="badge">New</span>
+                        <div class="product-img-box">
+                            <img src="img.jpg" alt="Classic Street Sneaker">
+                        </div>
+                        <div class="product-info">
+                            <h3>Classic Street Sneaker</h3>
+                            <div class="product-price">$89.99</div>
+                            <p class="product-desc">Minimal design with maximum comfort.</p>
+                            <div class="product-actions">
+                                <button class="btn-cart"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                                <a href="#" class="view-details">View Details <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Product 3 -->
+                    <div class="product-card">
+                        <span class="badge">New</span>
+                        <div class="product-img-box">
+                            <img src="https://pngimg.com/d/running_shoes_PNG5816.png" alt="Pro Basketball Shoes">
+                        </div>
+                        <div class="product-info">
+                            <h3>Pro Basketball Shoes</h3>
+                            <div class="product-price">$149.99</div>
+                            <p class="product-desc">Engineered for speed, control and performance.</p>
+                            <div class="product-actions">
+                                <button class="btn-cart"><i class="fa-solid fa-cart-plus"></i> Add to Cart</button>
+                                <a href="#" class="view-details">View Details <i class="fa-solid fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services-section">
+            <div class="container">
+                <div class="services-grid">
